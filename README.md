@@ -1,43 +1,46 @@
-# BranchScope
+<p align="center">
+  <img src="assets/branchscope-banner.svg" alt="BranchScope — see the path, run the right tests" width="100%">
+</p>
 
-Static test-impact analysis for Python repositories. BranchScope maps internal imports, follows reverse dependencies from changed modules, and recommends the test files most likely to need a run.
+<p align="center">
+  <strong>Know which tests your Python changes are likely to affect.</strong><br>
+  Static import analysis · Clear reasons · CI-ready output
+</p>
 
-It reads source with Python's AST module. It never imports or executes code from the repository being analyzed.
+<p align="center">
+  <a href="https://github.com/codboy-labs/branchscope/releases/latest"><img src="https://img.shields.io/github/v/release/codboy-labs/branchscope?label=latest%20release" alt="Latest release"></a>
+  <a href="https://github.com/codboy-labs/branchscope/actions/workflows/ci.yml"><img src="https://github.com/codboy-labs/branchscope/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <img src="https://img.shields.io/badge/python-3.11%2B-3776AB" alt="Python 3.11 or newer">
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/codboy-labs/branchscope" alt="MIT license"></a>
+</p>
 
-## What it does
-
-- Builds an internal Python import graph, including relative imports.
-- Finds direct and transitive dependents of changed modules.
-- Ranks affected tests by distance from the changed code.
-- Shows the shortest import chain that explains each test recommendation.
-- Reads branch changes and local edits from Git, or accepts an explicit changed-file list.
-- Prints reports as terminal text, JSON, Markdown, Mermaid, or standalone HTML.
-- Exports selected tests for GitHub Actions, with a full-suite fallback when no tests match.
-- Uses only the Python standard library at runtime.
-
-## Quick start
-
-~~~powershell
-py -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install -e .
-branchscope init
-branchscope graph
-branchscope impact --base origin/main
-~~~
-
-On macOS or Linux, activate the environment with:
+## Install
 
 ~~~bash
-source .venv/bin/activate
+python -m pip install "git+https://github.com/codboy-labs/branchscope.git@v0.2.0"
 ~~~
 
-For a quick one-off analysis without installing the command:
+Then run this in your Python repository:
 
 ~~~bash
-python -m branchscope graph .
-python -m branchscope impact . --changed src/my_package/service.py
+branchscope impact . --base origin/main
 ~~~
+
+Or try the included sample project:
+
+~~~bash
+branchscope impact examples/sample_project --changed src/nebula/engine.py
+~~~
+
+<p align="center"><a href="https://github.com/codboy-labs/branchscope">⭐ Star BranchScope on GitHub</a> · <a href="https://github.com/codboy-labs/branchscope/releases">See releases</a></p>
+
+## Why BranchScope
+
+- **See why a test was selected:** reports show the shortest import chain from changed code to each recommended test.
+- **Spend CI time where it matters:** export selected tests to GitHub Actions and fall back to the full suite when impact is unknown.
+- **Keep analysis safe and simple:** source is parsed with Python's AST; BranchScope never imports or executes your project code.
+- **Use the report anywhere:** terminal, JSON, Markdown, Mermaid, or standalone HTML.
+- **No runtime dependencies:** the analyzer uses only Python's standard library.
 
 ## Commands
 
