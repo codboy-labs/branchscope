@@ -1,0 +1,3 @@
+[branchscope]
+source_roots = ["src", "tests"]
+test_paths = ["tests"]

@@ -1,0 +1,4 @@
+[branchscope]
+source_roots = ["src", "tests"]
+test_paths = ["tests", "test"]
+exclude = [".git", ".venv", "venv", "__pycache__", "build", "dist", "node_modules"]
