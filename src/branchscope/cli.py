@@ -21,7 +21,6 @@ from .render import (
 )
 from .scanner import scan_repository
 
-
 DEFAULT_CONFIG = """[branchscope]
 source_roots = []
 test_paths = ["tests", "test"]

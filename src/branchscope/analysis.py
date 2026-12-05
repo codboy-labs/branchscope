@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from collections import defaultdict, deque
 
-from .models import ImpactReport, ImpactedTest, RepoGraph
+from .models import ImpactedTest, ImpactReport, RepoGraph
 
 
 def _severity(distance: int) -> str:
