@@ -80,8 +80,8 @@ The distance is the number of internal import edges between a changed module and
 
 | Level | Distance |
 | --- | ---: |
-| High | 0�1 |
-| Medium | 2�3 |
+| High | 0–1 |
+| Medium | 2–3 |
 | Low | 4+ |
 
 These are prioritization hints, not a guarantee that a test will fail. Run the full suite before merging when the change warrants it.

@@ -121,7 +121,7 @@ def render_impact_markdown(report: ImpactReport) -> str:
     ]
     if report.tests:
         lines.extend(
-            f"- **{item.severity}** � {item.path} "
+            f"- **{item.severity}** — {item.path} "
             f"(distance {item.distance}; via {', '.join(item.affected_by)})"
             for item in report.tests
         )
@@ -182,7 +182,7 @@ def render_graph_html(graph: RepoGraph) -> str:
     )
     body = (
         "<h1>BranchScope import graph</h1>"
-        f"<p class=\"muted\">{len(graph.nodes)} modules � "
+        f"<p class=\"muted\">{len(graph.nodes)} modules · "
         f"{sum(len(node.dependencies) for node in graph.nodes.values())} internal imports</p>"
         "<table><thead><tr><th>Module</th><th>File</th><th>Type</th><th>Imports</th>"
         "</tr></thead><tbody>"
@@ -211,8 +211,8 @@ def render_impact_html(report: ImpactReport) -> str:
     )
     body = (
         "<h1>BranchScope impact report</h1>"
-        f"<p class=\"muted\">{len(report.changed_files)} changed files � "
-        f"{len(report.affected_modules)} affected modules � {len(report.tests)} recommended tests</p>"
+        f"<p class=\"muted\">{len(report.changed_files)} changed files · "
+        f"{len(report.affected_modules)} affected modules · {len(report.tests)} recommended tests</p>"
         "<h2>Recommended tests</h2>"
         "<table><thead><tr><th>Risk</th><th>Test file</th><th>Distance</th><th>Changed module</th>"
         "</tr></thead><tbody>"
