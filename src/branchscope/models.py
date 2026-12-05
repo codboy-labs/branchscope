@@ -61,6 +61,7 @@ class ImpactedTest:
     distance: int
     severity: str
     affected_by: tuple[str, ...]
+    dependency_chain: tuple[str, ...]
 
 
 @dataclass(frozen=True, slots=True)
@@ -71,3 +72,4 @@ class ImpactReport:
     affected_modules: tuple[str, ...]
     tests: tuple[ImpactedTest, ...]
     diagnostics: tuple[Diagnostic, ...]
+

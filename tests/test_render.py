@@ -38,5 +38,10 @@ def test_html_escapes_module_names(project: Path) -> None:
 def test_impact_html_and_json_render_tests(project: Path) -> None:
     graph = scan_repository(project, load_config(project))
     report = analyze_impact(graph, ["src/nebula/engine.py"])
-    assert "tests/test_route.py" in render_impact_html(report)
-    assert '"severity": "medium"' in render_json(impact_data(report))
+    html_report = render_impact_html(report)
+    json_report = render_json(impact_data(report))
+    assert "tests/test_route.py" in html_report
+    assert "nebula.engine → nebula.route → test_route" in html_report
+    assert '"severity": "medium"' in json_report
+    assert '"dependency_chain": [' in json_report
+

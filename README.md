@@ -9,8 +9,10 @@ It reads source with Python's AST module. It never imports or executes code from
 - Builds an internal Python import graph, including relative imports.
 - Finds direct and transitive dependents of changed modules.
 - Ranks affected tests by distance from the changed code.
+- Shows the shortest import chain that explains each test recommendation.
 - Reads branch changes and local edits from Git, or accepts an explicit changed-file list.
 - Prints reports as terminal text, JSON, Markdown, Mermaid, or standalone HTML.
+- Exports selected tests for GitHub Actions, with a full-suite fallback when no tests match.
 - Uses only the Python standard library at runtime.
 
 ## Quick start
@@ -61,6 +63,25 @@ branchscope impact . --base origin/main --format markdown --output reports/impac
 
 Without --base, BranchScope checks staged, unstaged, and untracked files. With --base, it also compares BASE...HEAD. Explicit --changed arguments replace Git-based change discovery.
 
+### Use in GitHub Actions
+
+Append the machine-readable output directly to `$GITHUB_OUTPUT`:
+
+~~~yaml
+- id: impact
+  run: branchscope impact . --base origin/main --format github-actions >> "$GITHUB_OUTPUT"
+- name: Run recommended tests
+  if: steps.impact.outputs.run_all == 'false'
+  env:
+    TEST_PATHS: ${{ steps.impact.outputs.test_paths }}
+  run: python -c 'import json, os, subprocess, sys; sys.exit(subprocess.call([sys.executable, "-m", "pytest", *json.loads(os.environ["TEST_PATHS"])]))'
+- name: Run full suite when impact is unknown
+  if: steps.impact.outputs.run_all == 'true'
+  run: pytest
+~~~
+
+The output contains `test_paths` as a JSON array and `run_all` as `true` when the analyzer finds no impacted tests. This fallback avoids accidentally skipping CI for changes outside the Python import graph.
+
 ### Configure the scan
 
 Run branchscope init to create a starter .branchscope.toml:
@@ -95,7 +116,7 @@ python -m branchscope graph examples/sample_project --format mermaid
 python -m branchscope impact examples/sample_project --changed src/nebula/engine.py
 ~~~
 
-Example dependency chain:
+Example import chain explaining the recommendation:
 
 ~~~mermaid
 flowchart LR
@@ -133,3 +154,4 @@ Pull requests run the same lint and test commands on Python 3.12.
 ## License
 
 BranchScope is licensed under the MIT License. See LICENSE.
+

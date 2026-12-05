@@ -12,6 +12,11 @@ def test_follows_reverse_dependencies_to_tests(project: Path) -> None:
     assert report.affected_modules == ("nebula.route", "test_route")
     assert [item.path for item in report.tests] == ["tests/test_route.py"]
     assert report.tests[0].severity == "medium"
+    assert report.tests[0].dependency_chain == (
+        "nebula.engine",
+        "nebula.route",
+        "test_route",
+    )
 
 
 def test_reports_non_python_changes_as_unmatched(project: Path) -> None:
@@ -26,3 +31,4 @@ def test_changed_test_is_reported_directly(project: Path) -> None:
     report = analyze_impact(graph, ["tests/test_route.py"])
     assert report.tests[0].distance == 0
     assert report.tests[0].severity == "high"
+

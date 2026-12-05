@@ -13,6 +13,7 @@ from .render import (
     impact_data,
     render_graph_html,
     render_graph_text,
+    render_impact_github_actions,
     render_impact_html,
     render_impact_markdown,
     render_impact_text,
@@ -56,7 +57,7 @@ def _parser() -> argparse.ArgumentParser:
     )
     impact.add_argument(
         "--format",
-        choices=("text", "json", "markdown", "html"),
+        choices=("text", "json", "markdown", "html", "github-actions"),
         default="text",
         help="report format",
     )
@@ -105,6 +106,7 @@ def _run_impact(args: argparse.Namespace) -> int:
         "json": lambda: render_json(impact_data(report)),
         "markdown": lambda: render_impact_markdown(report),
         "html": lambda: render_impact_html(report),
+        "github-actions": lambda: render_impact_github_actions(report),
     }
     _write_or_print(renderers[args.format](), args.output, root)
     return 0
@@ -135,3 +137,4 @@ def main(argv: list[str] | None = None) -> int:
         print(f"branchscope: error: {exc}", file=sys.stderr)
         return 2
     return 0
+

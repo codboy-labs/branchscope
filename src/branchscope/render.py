@@ -94,7 +94,7 @@ def render_impact_text(report: ImpactReport) -> str:
         for item in report.tests:
             lines.append(
                 f"  [{item.severity}] {item.path} "
-                f"(distance {item.distance}; via {', '.join(item.affected_by)})"
+                f"(distance {item.distance}; via {' → '.join(item.dependency_chain)})"
             )
     else:
         lines.extend(("", "No impacted tests were found."))
@@ -105,6 +105,17 @@ def render_impact_text(report: ImpactReport) -> str:
         lines.extend(("", "Diagnostics:"))
         lines.extend(f"  {item.path}: {item.message}" for item in report.diagnostics)
     return "\n".join(lines)
+
+
+def render_impact_github_actions(report: ImpactReport) -> str:
+    """Render outputs that workflows can append directly to GITHUB_OUTPUT."""
+    paths = [item.path for item in report.tests]
+    return "\n".join(
+        (
+            f"test_paths={json.dumps(paths, ensure_ascii=False)}",
+            f"run_all={'true' if not paths else 'false'}",
+        )
+    )
 
 
 def render_impact_markdown(report: ImpactReport) -> str:
@@ -122,7 +133,7 @@ def render_impact_markdown(report: ImpactReport) -> str:
     if report.tests:
         lines.extend(
             f"- **{item.severity}** — {item.path} "
-            f"(distance {item.distance}; via {', '.join(item.affected_by)})"
+            f"(distance {item.distance}; via {' → '.join(item.dependency_chain)})"
             for item in report.tests
         )
     else:
@@ -199,7 +210,7 @@ def render_impact_html(report: ImpactReport) -> str:
         f"<td class=\"{item.severity}\">{html.escape(item.severity)}</td>"
         f"<td><code>{html.escape(item.path)}</code></td>"
         f"<td>{item.distance}</td>"
-        f"<td>{html.escape(', '.join(item.affected_by))}</td>"
+        f"<td>{html.escape(' → '.join(item.dependency_chain))}</td>"
         "</tr>"
         for item in report.tests
     )
@@ -214,7 +225,7 @@ def render_impact_html(report: ImpactReport) -> str:
         f"<p class=\"muted\">{len(report.changed_files)} changed files · "
         f"{len(report.affected_modules)} affected modules · {len(report.tests)} recommended tests</p>"
         "<h2>Recommended tests</h2>"
-        "<table><thead><tr><th>Risk</th><th>Test file</th><th>Distance</th><th>Changed module</th>"
+        "<table><thead><tr><th>Risk</th><th>Test file</th><th>Distance</th><th>Import chain</th>"
         "</tr></thead><tbody>"
         + rows
         + "</tbody></table>"
@@ -226,3 +237,4 @@ def render_impact_html(report: ImpactReport) -> str:
         )
     )
     return _document("BranchScope impact report", body)
+
