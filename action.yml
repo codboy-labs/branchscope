@@ -1,0 +1,28 @@
+name: BranchScope
+description: Find Python tests likely to be affected by changed files.
+inputs:
+  path:
+    description: Repository root to scan.
+    required: false
+    default: .
+  base:
+    description: Git ref to compare with HEAD.
+    required: false
+    default: origin/main
+outputs:
+  test_paths:
+    description: JSON array of impacted test paths.
+    value: ${{ steps.impact.outputs.test_paths }}
+  run_all:
+    description: True when no impacted tests were found and the full suite should run.
+    value: ${{ steps.impact.outputs.run_all }}
+runs:
+  using: composite
+  steps:
+    - id: impact
+      shell: bash
+      env:
+        PROJECT_PATH: ${{ inputs.path }}
+        BASE_REF: ${{ inputs.base }}
+        ACTION_PATH: ${{ github.action_path }}
+      run: python "$ACTION_PATH/action.py" "$PROJECT_PATH" "$BASE_REF" >> "$GITHUB_OUTPUT"

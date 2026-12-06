@@ -17,7 +17,7 @@
 ## Install
 
 ~~~bash
-python -m pip install "git+https://github.com/codboy-labs/branchscope.git@v0.2.0"
+python -m pip install "git+https://github.com/codboy-labs/branchscope.git@v0.3.0"
 ~~~
 
 Then run this in your Python repository:
@@ -66,7 +66,39 @@ branchscope impact . --base origin/main --format markdown --output reports/impac
 
 Without --base, BranchScope checks staged, unstaged, and untracked files. With --base, it also compares BASE...HEAD. Explicit --changed arguments replace Git-based change discovery.
 
-### Use in GitHub Actions
+### Use the BranchScope GitHub Action
+
+The action publishes `test_paths` and `run_all` outputs for your workflow. Fetch full history so Git can compare your branch with the base ref:
+
+~~~yaml
+- uses: actions/checkout@v7
+  with:
+    fetch-depth: 0
+
+- uses: actions/setup-python@v7
+  with:
+    python-version: "3.12"
+
+- id: impact
+  uses: codboy-labs/branchscope@v0.3.0
+  with:
+    path: .
+    base: origin/main
+
+- name: Run recommended tests
+  if: ${{ steps.impact.outputs.run_all == 'false' }}
+  env:
+    TEST_PATHS: ${{ steps.impact.outputs.test_paths }}
+  run: python -c 'import json, os, subprocess, sys; sys.exit(subprocess.call([sys.executable, "-m", "pytest", *json.loads(os.environ["TEST_PATHS"])]))'
+
+- name: Run the full suite when impact is unknown
+  if: ${{ steps.impact.outputs.run_all == 'true' }}
+  run: pytest
+~~~
+
+`test_paths` is a JSON array. `run_all` is `true` when no impacted tests are found, so the example falls back to the full suite.
+
+### Use the CLI in GitHub Actions
 
 Append the machine-readable output directly to `$GITHUB_OUTPUT`:
 
