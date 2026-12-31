@@ -8,16 +8,26 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/codboy-labs/branchscope/releases/latest"><img src="https://img.shields.io/github/v/release/codboy-labs/branchscope?label=latest%20release" alt="Latest release"></a>
+  <a href="https://github.com/codboy-labs/branchscope/releases/latest"><img src="https://img.shields.io/github/v/release/codboy-labs/branchscope?style=flat-square&label=latest%20release" alt="Latest release"></a>
   <a href="https://github.com/codboy-labs/branchscope/actions/workflows/ci.yml"><img src="https://github.com/codboy-labs/branchscope/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <img src="https://img.shields.io/badge/python-3.11%2B-3776AB" alt="Python 3.11 or newer">
-  <a href="LICENSE"><img src="https://img.shields.io/github/license/codboy-labs/branchscope" alt="MIT license"></a>
+  <img src="https://img.shields.io/badge/python-3.11%2B-3776AB?style=flat-square" alt="Python 3.11 or newer">
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/codboy-labs/branchscope?style=flat-square" alt="MIT license"></a>
+  <a href="https://github.com/codboy-labs/branchscope/stargazers"><img src="https://img.shields.io/github/stars/codboy-labs/branchscope?style=flat-square&label=stars" alt="Stars"></a>
+  <a href="https://github.com/codboy-labs/branchscope/network/members"><img src="https://img.shields.io/github/forks/codboy-labs/branchscope?style=flat-square&label=forks" alt="Forks"></a>
+</p>
+
+<p align="center">
+  ⭐ <a href="https://github.com/codboy-labs/branchscope"><strong>Star BranchScope</strong></a>
+  ·
+  <a href="#install">Install</a>
+  ·
+  <a href="https://github.com/codboy-labs/branchscope/releases/latest">Releases</a>
 </p>
 
 ## Install
 
 ~~~bash
-python -m pip install "git+https://github.com/codboy-labs/branchscope.git@v0.2.0"
+python -m pip install "git+https://github.com/codboy-labs/branchscope.git@v0.3.0"
 ~~~
 
 Then run this in your Python repository:
